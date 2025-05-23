@@ -26,7 +26,7 @@ class HttpGetAction(Action):
             response.close()
             await self.next(
                 HttpResponseTaskContext(headers=response.headers, content=response.content, cookies=response.cookies,
-                                        ok=response.ok(), status_code=response.status_code, text=response.text))
+                                        ok=response.ok, status_code=response.status_code, text=response.text))
         except requests.Timeout:
             print("The request timed out.")
         except requests.RequestException as e:

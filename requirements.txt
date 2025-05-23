@@ -1,2 +1,4 @@
-cropsflow @ file://C:/Users/msi/Desktop/ProXtractor/workspace/py-proxtractor
+-e C:/Users/msi/Desktop/CropsFlow/workspace/cropsflow
+-e C:/Users/msi/Desktop/CropsFlow/workspace/cropsflow-dom
+-e C:/Users/msi/Desktop/CropsFlow/workspace/cropsflow-json
 requests

@@ -3,3 +3,5 @@ from .http_get_action import HttpGetAction
 from .http_post_action import HttpPostAction
 from .http_put_action import HttpPutAction
 from .http_delete_action import HttpDeleteAction
+from .http_html_response_action import HttpHTMLResponseAction
+from .http_fetch_link_action import HttpFetchLinkAction
