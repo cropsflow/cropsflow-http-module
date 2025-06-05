@@ -29,9 +29,8 @@ class HttpRequestAction(Action):
                                         allow_redirects=allow_redirects, data=body)
             response.raise_for_status()
             response.close()
-            await self.next(
-                HttpResponseTaskContext(headers=response.headers, content=response.content(), cookies=response.cookies,
-                                        ok=response.ok(), status_code=response.status_code, text=response.text()))
+            return HttpResponseTaskContext(headers=response.headers, content=response.content(), cookies=response.cookies,
+                                           ok=response.ok(), status_code=response.status_code, text=response.text())
         except requests.Timeout:
             print("The request timed out.")
         except requests.RequestException as e:

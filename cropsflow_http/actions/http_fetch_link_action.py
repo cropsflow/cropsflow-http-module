@@ -37,13 +37,13 @@ class HttpFetchLinkAction(Action):
 
             url: str = html_element.get('src') if html_element is not None else None
             if url:
-                response = requests.get(url=base_url+url, params=params, headers=headers, cookies=cookies, timeout=timeout, allow_redirects=allow_redirects)
+                response = requests.get(url=base_url + url, params=params, headers=headers, cookies=cookies, timeout=timeout, allow_redirects=allow_redirects)
                 response.raise_for_status()
                 response.close()
-                await self.next(
-                    HttpResponseTaskContext(headers=response.headers, content=response.content, cookies=response.cookies, ok=response.ok,
-                                            status_code=response.status_code, text=response.text)
-                )
+                return HttpResponseTaskContext(headers=response.headers, content=response.content, cookies=response.cookies, ok=response.ok,
+                                               status_code=response.status_code, text=response.text)
+            else:
+                return context
         except requests.Timeout:
             print("The request timed out.")
         except requests.RequestException as e:
