@@ -9,7 +9,7 @@ from ..http_response_context import HttpResponseTaskContext
 from ..services import HttpRequestsService
 
 
-@action(selector="http-fetch-link-action", auto_next=False)
+@action(selector="http-fetch-link-action")
 @option(key='base-url', meta_type=str, default='')
 @option(key='xpath', meta_type=str, default=None)
 @option(key='css', meta_type=str, default=None)
