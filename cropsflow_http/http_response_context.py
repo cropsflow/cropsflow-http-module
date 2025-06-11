@@ -12,3 +12,11 @@ class HttpResponseTaskContext(TaskContext):
         self.content = content
         self.headers = headers
         self.cookies = cookies
+
+
+@dataclass()
+class HttpJSONResponseTaskContext(HttpResponseTaskContext):
+    data: any = None
+
+    def __init__(self, data: any):
+        self.data = data

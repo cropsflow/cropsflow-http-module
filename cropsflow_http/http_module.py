@@ -2,10 +2,14 @@ from cropsflow.common.decorators import module
 from cropsflow_dom import DOMModule
 from cropsflow_json import JSONModule
 
-from cropsflow_http.actions import *
+from .actions import *
+from .services import HttpRequestsService
 
 
 @module(
+    providers=[
+        HttpRequestsService
+    ],
     declarations=[
         HttpRequestAction,
         HttpGetAction,
