@@ -1,4 +1,5 @@
 from typing import Dict, Any
+from urllib.parse import urljoin
 
 import requests
 from cropsflow.common import action, Action, option, TaskContext
@@ -30,10 +31,10 @@ class HttpFetchLinkAction(Action):
         xpath_selector: str = options.get('xpath', None)
         css_selector: str = options.get('css', None)
         href: str = options.get('href', 'href')
-        headers = options.get("headers", {})
-        params = options.get("params", {})
-        cookies = options.get("cookies", {})
-        timeout = options.get("timeout", 5)
+        headers = options.get("headers", None)
+        params = options.get("params", None)
+        cookies = options.get("cookies", None)
+        timeout = options.get("timeout", None)
         allow_redirects = options.get("allow_redirects", False)
         html_element: html.HtmlElement = context.element
         if css_selector is not None:
@@ -46,14 +47,19 @@ class HttpFetchLinkAction(Action):
             raise Exception(
                 f"Could not find element by selector {'css' if css_selector else 'xpath'}: \
                     '{css_selector or xpath_selector}'")
-        url: str = html_element.get(href) if html_element is not None else None
-        if url is not None and len(url) > 0:
-            response = requests.get(url=base_url + url, params=params, headers=headers, cookies=cookies,
-                                    timeout=timeout, allow_redirects=allow_redirects)
+        element_href: str = html_element.get(href) if html_element is not None else None
+        if element_href is not None and len(element_href) > 0:
+            url: str = urljoin(base_url, element_href)
+            response = requests.get(url=url, params=params,
+                                    headers=headers or HttpRequestsService.get_mimic_browser_headers(url=url),
+                                    cookies=cookies,
+                                    timeout=timeout,
+                                    allow_redirects=allow_redirects
+                                    )
             response.raise_for_status()
             response.close()
             return HttpResponseTaskContext(headers=response.headers, content=response.content,
                                            cookies=response.cookies, ok=response.ok,
                                            status_code=response.status_code, text=response.text)
         else:
-            raise Exception(f"Could not find url attribute by {href}: {html_element.tag}")
+            raise Exception(f"Could not find url attribute by '{href}'")

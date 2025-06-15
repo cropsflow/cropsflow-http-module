@@ -15,6 +15,24 @@ class HttpRequestMethod(Enum):
 
 @service(scope=InjectionScope.TRANSIENT)
 class HttpRequestsService:
+
+    @staticmethod
+    def get_mimic_browser_headers(url: str):
+        return {
+            "User-Agent": (
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) "
+                "Chrome/114.0.0.0 Safari/537.36"
+            ),
+            "Accept": (
+                "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8"
+            ),
+            "Accept-Language": "fr-FR,fr;q=0.9,en-US;q=0.8,en;q=0.7",
+            "Referer": url,
+            "Connection": "keep-alive",
+            "Upgrade-Insecure-Requests": "1",
+        }
+
     @classmethod
     def get(cls, url: str, params: dict[str, any] = {}, **args) -> Response:
         response = cls.request(method=HttpRequestMethod.GET, url=url, params=params, **args)
